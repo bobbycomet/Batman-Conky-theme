@@ -86,7 +86,155 @@ local CFG = {
 
     FONT_MAIN    = 'Share Tech Mono',
     FONT_DISPLAY = 'Orbitron',
+
+    -- 'auto' follows the system locale (LC_ALL, LC_MESSAGES, LANG);
+    -- or force one of the languages in STRINGS below, e.g. 'en'.
+    LANGUAGE = 'auto',
 }
+
+-- =====================================================================
+--  LANGUAGES
+--  Every on-screen string goes through T('English text'). To add a
+--  language, add a table here: `text` maps the English string to its
+--  translation (anything missing stays in English), the other fields
+--  are optional. Font overrides are there because Share Tech Mono and
+--  Orbitron have no glyphs outside Latin.
+-- =====================================================================
+local STRINGS = {
+    en = {
+        weekdays = { 'S', 'M', 'T', 'W', 'T', 'F', 'S' },
+        week_start = 1,   -- 1 = Sunday, 2 = Monday
+    },
+
+    ru = {
+        font_main = 'PT Mono',
+        font_display = 'Tektur',
+        months = { 'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+                   'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь' },
+        weekdays = { 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс' },
+        week_start = 2,
+        units = { ['km/h'] = 'км/ч', ['mph'] = 'миль/ч', ['m/s'] = 'м/с' },
+        text = {
+            -- header
+            ['BATCOMPUTER INTERFACE  v1.0'] = 'ИНТЕРФЕЙС БЭТКОМПЬЮТЕРА  v1.0',
+            -- vitals
+            ['CPU'] = 'ЦП',
+            ['GPU'] = 'ГП',
+            ['MEMORY'] = 'ПАМЯТЬ',
+            ['DISK'] = 'ДИСК',
+            ['USAGE: %s'] = 'ЗАГРУЗКА: %s',
+            ['TEMP: %d\194\176C'] = 'ТЕМПЕРАТУРА: %d\194\176C',
+            ['CLOCK: %d MHz'] = 'ЧАСТОТА: %d МГц',
+            ['CORES: %d'] = 'ЯДРА: %d',
+            ['VRAM: %.1f / %.1f GB'] = 'ВИДЕОПАМЯТЬ: %.1f / %.1f ГБ',
+            ['GPU NOT DETECTED'] = 'ГП НЕ ОБНАРУЖЕН',
+            ['TOTAL: %s'] = 'ВСЕГО: %s',
+            ['FREE: %s'] = 'СВОБОДНО: %s',
+            ['USED: %s / %s'] = 'ЗАНЯТО: %s / %s',
+            -- alerts and threat level
+            ['%s — LOAD CRITICAL'] = '%s — КРИТИЧЕСКАЯ НАГРУЗКА',
+            ['%s — LOAD WARNING'] = '%s — ВЫСОКАЯ НАГРУЗКА',
+            ['%s — THERMAL CRITICAL'] = '%s — КРИТИЧЕСКИЙ ПЕРЕГРЕВ',
+            ['%s — THERMAL WARNING'] = '%s — ВЫСОКАЯ ТЕМПЕРАТУРА',
+            ['THREAT LEVEL'] = 'УРОВЕНЬ УГРОЗЫ',
+            ['THREAT LEVEL: %s'] = 'УРОВЕНЬ УГРОЗЫ: %s',
+            ['NOMINAL'] = 'НИЗКИЙ',
+            ['ELEVATED'] = 'ПОВЫШЕННЫЙ',
+            ['MAXIMUM'] = 'МАКСИМАЛЬНЫЙ',
+            ['!! GOTHAM ALERT: SYSTEMS CRITICAL !!'] = '!! ТРЕВОГА В ГОТЭМЕ: СИСТЕМЫ НА ПРЕДЕЛЕ !!',
+            ['! ADVISORY: ELEVATED LOAD !'] = '! ВНИМАНИЕ: ПОВЫШЕННАЯ НАГРУЗКА !',
+            -- diagnostics
+            ['DIAGNOSTICS'] = 'ДИАГНОСТИКА',
+            ['HOST: %s'] = 'ХОСТ: %s',
+            ['KERNEL: %s'] = 'ЯДРО: %s',
+            ['UPTIME: %s'] = 'ВРЕМЯ РАБОТЫ: %s',
+            ['PROCESSES: %s'] = 'ПРОЦЕССЫ: %s',
+            ['NET: %.0f / %.0f KB (D/U)'] = 'СЕТЬ: %.0f / %.0f КБ (ВХ/ИСХ)',
+            -- moon
+            ['New Moon'] = 'Новолуние',
+            ['Waxing Crescent'] = 'Растущий серп',
+            ['First Quarter'] = 'Первая четверть',
+            ['Waxing Gibbous'] = 'Растущая луна',
+            ['Full Moon'] = 'Полнолуние',
+            ['Waning Gibbous'] = 'Убывающая луна',
+            ['Last Quarter'] = 'Последняя четверть',
+            ['Waning Crescent'] = 'Убывающий серп',
+            ['%d%% ILLUMINATED'] = 'ОСВЕЩЕНО %d%%',
+            -- weather
+            ['HUM %s'] = 'ВЛАЖН. %s',
+            ['WIND %s'] = 'ВЕТЕР %s',
+            ['FEELS %s'] = 'ОЩУЩ. %s',
+            ['WEATHER LINK DOWN'] = 'НЕТ СВЯЗИ С МЕТЕОСЛУЖБОЙ',
+            -- Gotham Watch
+            ['GOTHAM WATCH'] = 'ДОЗОР ГОТЭМА',
+            ['GCPD HEADQUARTERS'] = 'УПРАВЛЕНИЕ ПОЛИЦИИ ГОТЭМА',
+            ['WAYNE TOWER'] = 'БАШНЯ УЭЙНА',
+            ['ACE CHEMICALS'] = '«ЭЙС КЕМИКАЛС»',
+            ['ARKHAM ASYLUM'] = 'ЛЕЧЕБНИЦА АРКХЭМ',
+            ['BLACKGATE PRISON'] = 'ТЮРЬМА «БЛЭКГЕЙТ»',
+            ['GOTHAM CITY BANK'] = 'БАНК ГОТЭМ-СИТИ',
+            ['MONITORING'] = 'НАБЛЮДЕНИЕ',
+            ['SECURE'] = 'БЕЗОПАСНО',
+            ['NO ACTIVITY'] = 'БЕЗ АКТИВНОСТИ',
+            -- case files
+            ['CASE FILE #%s'] = 'ДОСЬЕ №%s',
+            ['JOKER'] = 'ДЖОКЕР',
+            ['RIDDLER'] = 'ЗАГАДОЧНИК',
+            ['BANE'] = 'БЭЙН',
+            ['CATWOMAN'] = 'ЖЕНЩИНА-КОШКА',
+            ['HARLEY QUINN'] = 'ХАРЛИ КВИНН',
+            ['MR. FREEZE'] = 'МИСТЕР ФРИЗ',
+            ['PENGUIN'] = 'ПИНГВИН',
+            ['POISON IVY'] = 'ЯДОВИТЫЙ ПЛЮЩ',
+            ['Threat: %s'] = 'Угроза: %s',
+            ['LOW'] = 'НИЗКАЯ',
+            ['MODERATE'] = 'СРЕДНЯЯ',
+            ['HIGH'] = 'ВЫСОКАЯ',
+            ['EXTREME'] = 'КРАЙНЯЯ',
+            ['Status: %s'] = 'Статус: %s',
+            ['At Large'] = 'На свободе',
+            ['Active'] = 'Активен',
+            ['Unknown'] = 'Неизвестно',
+            ['Unpredictable'] = 'Непредсказуема',
+            ['Last Known: %s'] = 'Последнее место: %s',
+            ['GOTHAM UNIVERSITY'] = 'ГОТЭМСКИЙ УНИВЕРСИТЕТ',
+            ['GOTHAM JEWEL EXCHANGE'] = 'ЮВЕЛИРНАЯ БИРЖА ГОТЭМА',
+            ['GOTHAM CITY POWER GRID'] = 'ЭНЕРГОСЕТЬ ГОТЭМ-СИТИ',
+            ['ICEBERG LOUNGE'] = '«АЙСБЕРГ ЛАУНЖ»',
+            ['WAYNE BOTANICAL LABS'] = 'БОТАНИЧЕСКИЕ ЛАБОРАТОРИИ УЭЙНА',
+            -- graphs
+            ['NETWORK THROUGHPUT  (cyan=down amber=up)'] = 'СЕТЕВОЙ ТРАФИК  (голубой=приём янтарный=передача)',
+            ['THERMAL TREND  (cyan=CPU amber=GPU)'] = 'ТЕМПЕРАТУРА  (голубой=ЦП янтарный=ГП)',
+            -- errors
+            ['bat.png not found — check BAT_IMAGE_PATH'] = 'bat.png не найден — проверьте BAT_IMAGE_PATH',
+            ['IMAGE NOT FOUND'] = 'ИЗОБРАЖЕНИЕ НЕ НАЙДЕНО',
+            ['CASE FILE ERROR: %s'] = 'ОШИБКА ДОСЬЕ: %s',
+        },
+    },
+}
+
+local function detect_language()
+    if CFG.LANGUAGE ~= 'auto' then return CFG.LANGUAGE end
+    -- POSIX precedence: the first of these that is set decides
+    for _, var in ipairs({ 'LC_ALL', 'LC_MESSAGES', 'LANG' }) do
+        local v = os.getenv(var)
+        if v and v ~= '' then
+            return (v:match('^(%a+)') or ''):lower()
+        end
+    end
+    return 'en'
+end
+
+local LANG = STRINGS[detect_language()] or STRINGS.en
+for k, v in pairs(STRINGS.en) do
+    if LANG[k] == nil then LANG[k] = v end
+end
+CFG.FONT_MAIN = LANG.font_main or CFG.FONT_MAIN
+CFG.FONT_DISPLAY = LANG.font_display or CFG.FONT_DISPLAY
+
+local function T(s)
+    return (LANG.text and LANG.text[s]) or s
+end
 
 -- =====================================================================
 --  CASE DATABASE  — purely decorative, rotates through automatically.
@@ -368,7 +516,7 @@ end
 local function draw_bat_hologram(cr, cx, cy, target_w, tint_hex, alpha, glow)
     local img = load_image_cached(CFG.BAT_IMAGE_PATH)
     if not img then
-        draw_text(cr, cx, cy, 'bat.png not found — check BAT_IMAGE_PATH', 12, CFG.COL_WARN, 0.8, 'center')
+        draw_text(cr, cx, cy, T('bat.png not found — check BAT_IMAGE_PATH'), 12, CFG.COL_WARN, 0.8, 'center')
         return
     end
     local iw, ih = cairo_image_surface_get_width(img), cairo_image_surface_get_height(img)
@@ -389,7 +537,7 @@ end
 local function draw_image_panel(cr, x, y, w, h, image_path)
     local img = load_image_cached(image_path)
     if not img then
-        draw_text(cr, x + w / 2, y + h / 2 - 6, 'IMAGE NOT FOUND', 11, CFG.COL_WARN, 0.8, 'center')
+        draw_text(cr, x + w / 2, y + h / 2 - 6, T('IMAGE NOT FOUND'), 11, CFG.COL_WARN, 0.8, 'center')
         draw_text(cr, x + w / 2, y + h / 2 + 12, image_path, 8, CFG.COL_TEXT_DIM, 0.6, 'center')
         return
     end
@@ -417,7 +565,7 @@ local function draw_image_panel_flip(cr, x, y, w, h, image_path, flip)
         -- thing you're actually looking at (the picture) never
         -- changes, because it was never there to begin with on any of
         -- the affected entries. Now it says so directly.
-        draw_text(cr, x + w / 2, y + h / 2 - 6, 'IMAGE NOT FOUND', 12, CFG.COL_WARN, 0.85, 'center', CFG.FONT_MAIN, CAIRO_FONT_WEIGHT_BOLD)
+        draw_text(cr, x + w / 2, y + h / 2 - 6, T('IMAGE NOT FOUND'), 12, CFG.COL_WARN, 0.85, 'center', CFG.FONT_MAIN, CAIRO_FONT_WEIGHT_BOLD)
         draw_text(cr, x + w / 2, y + h / 2 + 12, image_path, 8, CFG.COL_TEXT_DIM, 0.6, 'center')
         return
     end
@@ -454,7 +602,7 @@ end
 
 local function moon_phase_name(phase)
     local idx = math.floor(phase * 8 + 0.5) % 8
-    return MOON_NAMES[idx + 1]
+    return T(MOON_NAMES[idx + 1])
 end
 
 local function draw_moon(cr, cx, cy, r, phase)
@@ -509,19 +657,23 @@ local function draw_calendar(cr, x, y, w)
     local first_wday = os.date('*t', os.time({ year = now.year, month = now.month, day = 1 })).wday -- 1=Sun
     local ndays = days_in_month(now.year, now.month)
 
-    draw_text(cr, x, y, os.date('%B %Y'), 12, CFG.COL_PRIMARY, 1, 'left', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
-    local wdays = { 'S', 'M', 'T', 'W', 'T', 'F', 'S' }
+    local title = LANG.months and (LANG.months[now.month] .. os.date(' %Y')) or os.date('%B %Y')
+    draw_text(cr, x, y, title, 12, CFG.COL_PRIMARY, 1, 'left', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
     local col_w = w / 7
-    local row_h = 18
+    -- column of the 1st, counted from the language's first weekday
+    local first_col = (first_wday - LANG.week_start) % 7
+    -- a month spanning six weeks gets slightly tighter rows so it
+    -- stays inside the panel
+    local row_h = (first_col + ndays > 35) and 14 or 18
     local top = y + 18
-    for i, wd in ipairs(wdays) do
+    for i, wd in ipairs(LANG.weekdays) do
         draw_text(cr, x + (i - 1) * col_w + col_w / 2, top, wd, 9, CFG.COL_TEXT_DIM, 0.8, 'center')
     end
     local day = 1
     local row = 0
     while day <= ndays do
         for col = 0, 6 do
-            if not (row == 0 and col < (first_wday - 1)) and day <= ndays then
+            if not (row == 0 and col < first_col) and day <= ndays then
                 local cx = x + col * col_w + col_w / 2
                 local cy = top + 18 + row * row_h
                 if day == now.day then
@@ -555,13 +707,13 @@ local function vital_block(cr, x, y, w, label, usage, temp, usage_thresh, temp_t
     local yy = y + 22
 
     local usage_alpha = (usage_sev == 'crit') and (0.55 + state.pulse * 0.45) or 1
-    draw_text(cr, x, yy, string.format('USAGE: %s', usage and (fint(usage) .. '%') or '--'), 11, usage_col, usage_alpha)
+    draw_text(cr, x, yy, string.format(T('USAGE: %s'), usage and (fint(usage) .. '%') or '--'), 11, usage_col, usage_alpha)
     segmented_bar(cr, x + 150, yy - 9, w - 150, 10, usage or 0, usage_col, 22)
     yy = yy + 22
 
     if temp then
         local temp_alpha = (temp_sev == 'crit') and (0.55 + state.pulse * 0.45) or 1
-        draw_text(cr, x, yy, string.format('TEMP: %d\194\176C', fint(temp)), 11, temp_col, temp_alpha)
+        draw_text(cr, x, yy, string.format(T('TEMP: %d\194\176C'), fint(temp)), 11, temp_col, temp_alpha)
         yy = yy + 20
     end
 
@@ -570,10 +722,11 @@ local function vital_block(cr, x, y, w, label, usage, temp, usage_thresh, temp_t
         yy = yy + 20
     end
 
-    if usage_sev == 'crit' then table.insert(alerts, label .. ' — LOAD CRITICAL')
-    elseif usage_sev == 'warn' then table.insert(alerts, label .. ' — LOAD WARNING') end
-    if temp_sev == 'crit' then table.insert(alerts, label .. ' — THERMAL CRITICAL')
-    elseif temp_sev == 'warn' then table.insert(alerts, label .. ' — THERMAL WARNING') end
+    if usage_sev == 'crit' then table.insert(alerts, T('%s — LOAD CRITICAL'):format(label))
+    elseif usage_sev == 'warn' then table.insert(alerts, T('%s — LOAD WARNING'):format(label)) end
+    if temp_sev == 'crit' then table.insert(alerts, T('%s — THERMAL CRITICAL'):format(label))
+    elseif temp_sev == 'warn' then table.insert(alerts, T('%s — THERMAL WARNING'):format(label)) end
+    if usage_sev == 'crit' or temp_sev == 'crit' then alerts.critical = true end
 
     return yy + 10
 end
@@ -720,8 +873,8 @@ function conky_hud_post()
 
     -- ---- header ----
     draw_bat_hologram(cr, 50, 40, 60, CFG.COL_PRIMARY, 0.95, false)
-    draw_text(cr, 90, 32, 'ARKHAMOS', 15, CFG.COL_PRIMARY, 1, 'left', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
-    draw_text(cr, 90, 50, 'BATCOMPUTER INTERFACE  v1.0', 9, CFG.COL_TEXT_DIM, 0.8, 'left')
+    draw_text(cr, 90, 32, T('ARKHAMOS'), 15, CFG.COL_PRIMARY, 1, 'left', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
+    draw_text(cr, 90, 50, T('BATCOMPUTER INTERFACE  v1.0'), 9, CFG.COL_TEXT_DIM, 0.8, 'left')
     draw_text(cr, W - 40, 32, os.date('%Y-%m-%d'), 11, CFG.COL_TEXT_DIM, 0.9, 'right')
     local cursor_on = (state.frame % 60) < 30
     draw_text(cr, W - 40, 50, os.date('%H:%M:%S') .. (cursor_on and '_' or ' '), 13, CFG.COL_PRIMARY, 1, 'right', CFG.FONT_MAIN, CAIRO_FONT_WEIGHT_BOLD)
@@ -729,15 +882,15 @@ function conky_hud_post()
     -- ---- left column: vitals ----
     local vx, vw = 40, 340
     local vy = 100
-    vy = vital_block(cr, vx, vy, vw, 'CPU', state.cpu, tonumber(state.sensors.cpu_temp),
+    vy = vital_block(cr, vx, vy, vw, T('CPU'), state.cpu, tonumber(state.sensors.cpu_temp),
         CFG.THRESH.cpu_usage, CFG.THRESH.cpu_temp,
-        { string.format('CLOCK: %d MHz', fint(state.cpu_freq) or 0), string.format('CORES: %d', fint(state.cpu_cores) or 0) },
+        { string.format(T('CLOCK: %d MHz'), fint(state.cpu_freq) or 0), string.format(T('CORES: %d'), fint(state.cpu_cores) or 0) },
         alerts)
 
     local gpu_ok = state.sensors.gpu_status == 'ok'
     local gpu_extra
     if gpu_ok then
-        gpu_extra = string.format('VRAM: %.1f / %.1f GB',
+        gpu_extra = string.format(T('VRAM: %.1f / %.1f GB'),
             (tonumber(state.sensors.gpu_vram_used) or 0) / 1024,
             (tonumber(state.sensors.gpu_vram_total) or 0) / 1024)
     else
@@ -745,31 +898,28 @@ function conky_hud_post()
         -- generic "not detected" that gives no way to self-diagnose.
         -- Truncated — this column is only ~340px wide at 11px font.
         local dbg = state.sensors.gpu_debug
-        gpu_extra = (dbg and dbg ~= '') and dbg:sub(1, 46) or 'GPU NOT DETECTED'
+        gpu_extra = (dbg and dbg ~= '') and dbg:sub(1, 46) or T('GPU NOT DETECTED')
     end
-    vy = vital_block(cr, vx, vy, vw, 'GPU',
+    vy = vital_block(cr, vx, vy, vw, T('GPU'),
         gpu_ok and tonumber(state.sensors.gpu_util) or nil,
         gpu_ok and tonumber(state.sensors.gpu_temp) or nil,
         CFG.THRESH.gpu_usage, CFG.THRESH.gpu_temp,
         { gpu_extra },
         alerts)
 
-    vy = vital_block(cr, vx, vy, vw, 'MEMORY', state.mem, nil, CFG.THRESH.mem_usage, CFG.THRESH.mem_usage,
-        { string.format('TOTAL: %s', state.memmax_str), string.format('FREE: %s', state.memfree_str) },
+    vy = vital_block(cr, vx, vy, vw, T('MEMORY'), state.mem, nil, CFG.THRESH.mem_usage, CFG.THRESH.mem_usage,
+        { string.format(T('TOTAL: %s'), state.memmax_str), string.format(T('FREE: %s'), state.memfree_str) },
         alerts)
 
-    vy = vital_block(cr, vx, vy, vw, 'DISK', state.disk, tonumber(state.sensors.disk_temp),
+    vy = vital_block(cr, vx, vy, vw, T('DISK'), state.disk, tonumber(state.sensors.disk_temp),
         CFG.THRESH.disk_usage, CFG.THRESH.disk_temp,
-        { string.format('USED: %s / %s', state.disk_used_str, state.disk_size_str) },
+        { string.format(T('USED: %s / %s'), state.disk_used_str, state.disk_size_str) },
         alerts)
 
     -- ---- center: bat-signal hologram, colored/flickered by threat level ----
     local threat = 'NOMINAL'
     local hologram_col = CFG.COL_PRIMARY
-    local has_critical, has_any = false, (#alerts > 0)
-    for _, a in ipairs(alerts) do
-        if a:find('CRITICAL') then has_critical = true; break end
-    end
+    local has_critical, has_any = alerts.critical == true, (#alerts > 0)
     if has_critical then
         threat = 'MAXIMUM'; hologram_col = CFG.COL_WARN
     elseif has_any then
@@ -783,12 +933,12 @@ function conky_hud_post()
     end
     draw_bat_hologram(cr, cx, cy, 150, hologram_col, holo_alpha, true)
 
-    draw_text(cr, cx, cy + 210, 'THREAT LEVEL', 10, CFG.COL_TEXT_DIM, 0.85, 'center')
+    draw_text(cr, cx, cy + 210, T('THREAT LEVEL'), 10, CFG.COL_TEXT_DIM, 0.85, 'center')
     local threat_alpha = (threat == 'MAXIMUM') and (0.6 + state.pulse * 0.4) or 1
-    draw_text(cr, cx, cy + 236, threat, 22, hologram_col, threat_alpha, 'center', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
+    draw_text(cr, cx, cy + 236, T(threat), 22, hologram_col, threat_alpha, 'center', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
 
     if threat ~= 'NOMINAL' and (state.frame % 40) < 26 then
-        local msg = threat == 'MAXIMUM' and '!! GOTHAM ALERT: SYSTEMS CRITICAL !!' or '! ADVISORY: ELEVATED LOAD !'
+        local msg = threat == 'MAXIMUM' and T('!! GOTHAM ALERT: SYSTEMS CRITICAL !!') or T('! ADVISORY: ELEVATED LOAD !')
         msg = msg .. '   ' .. table.concat(alerts, '   \226\128\162   ')
         bracket_box(cr, cx - 320, 62, 640, 26, hologram_col, 0.9)
         draw_text(cr, cx, 80, msg, 11, hologram_col, 1, 'center', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
@@ -798,14 +948,14 @@ function conky_hud_post()
     local rx = W - 380
     local ry = 100
     bracket_box(cr, rx, ry, 340, 150, CFG.COL_PRIMARY_DIM, 0.7)
-    draw_text(cr, rx + 16, ry + 22, 'DIAGNOSTICS', 12, CFG.COL_PRIMARY, 1, 'left', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
-    draw_text(cr, rx + 16, ry + 44, 'HOST: ' .. state.hostname, 11, CFG.COL_TEXT_DIM, 0.9)
-    draw_text(cr, rx + 16, ry + 62, 'KERNEL: ' .. state.kernel, 11, CFG.COL_TEXT_DIM, 0.9)
-    draw_text(cr, rx + 16, ry + 80, 'UPTIME: ' .. state.uptime, 11, CFG.COL_TEXT_DIM, 0.9)
-    draw_text(cr, rx + 16, ry + 98, 'PROCESSES: ' .. tostring(state.processes), 11, CFG.COL_TEXT_DIM, 0.9)
-    draw_text(cr, rx + 16, ry + 116, string.format('NET: %.0f / %.0f KB (D/U)', state.down_kbps, state.up_kbps), 11, CFG.COL_TEXT_DIM, 0.9)
+    draw_text(cr, rx + 16, ry + 22, T('DIAGNOSTICS'), 12, CFG.COL_PRIMARY, 1, 'left', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
+    draw_text(cr, rx + 16, ry + 44, T('HOST: %s'):format(state.hostname), 11, CFG.COL_TEXT_DIM, 0.9)
+    draw_text(cr, rx + 16, ry + 62, T('KERNEL: %s'):format(state.kernel), 11, CFG.COL_TEXT_DIM, 0.9)
+    draw_text(cr, rx + 16, ry + 80, T('UPTIME: %s'):format(state.uptime), 11, CFG.COL_TEXT_DIM, 0.9)
+    draw_text(cr, rx + 16, ry + 98, T('PROCESSES: %s'):format(tostring(state.processes)), 11, CFG.COL_TEXT_DIM, 0.9)
+    draw_text(cr, rx + 16, ry + 116, string.format(T('NET: %.0f / %.0f KB (D/U)'), state.down_kbps, state.up_kbps), 11, CFG.COL_TEXT_DIM, 0.9)
     local threat_line_col = hologram_col
-    draw_text(cr, rx + 16, ry + 136, 'THREAT LEVEL: ' .. threat, 11, threat_line_col, 1, 'left', CFG.FONT_MAIN, CAIRO_FONT_WEIGHT_BOLD)
+    draw_text(cr, rx + 16, ry + 136, T('THREAT LEVEL: %s'):format(T(threat)), 11, threat_line_col, 1, 'left', CFG.FONT_MAIN, CAIRO_FONT_WEIGHT_BOLD)
     ry = ry + 150 + 12
 
     bracket_box(cr, rx, ry, 340, 130, CFG.COL_PRIMARY_DIM, 0.6)
@@ -817,7 +967,7 @@ function conky_hud_post()
     local illum = (1 - math.cos(phase * 2 * math.pi)) / 2 * 100
     draw_moon(cr, rx + 38, ry + 38, 24, phase)
     draw_text(cr, rx + 76, ry + 26, moon_phase_name(phase), 11, CFG.COL_PRIMARY, 1, 'left', CFG.FONT_MAIN, CAIRO_FONT_WEIGHT_BOLD)
-    draw_text(cr, rx + 76, ry + 44, string.format('%d%% ILLUMINATED', math.floor(illum + 0.5)), 9, CFG.COL_TEXT_DIM, 0.85)
+    draw_text(cr, rx + 76, ry + 44, string.format(T('%d%% ILLUMINATED'), math.floor(illum + 0.5)), 9, CFG.COL_TEXT_DIM, 0.85)
     ry = ry + 76 + 12
 
     bracket_box(cr, rx, ry, 340, 108, CFG.COL_PRIMARY_DIM, 0.7)
@@ -825,22 +975,26 @@ function conky_hud_post()
         draw_text(cr, rx + 16, ry + 38, state.weather.temp or '--', 26, CFG.COL_PRIMARY, 1, 'left', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
         draw_text(cr, rx + 16, ry + 56, state.weather.condition or '', 10, CFG.COL_TEXT_DIM, 0.9)
         draw_text(cr, rx + 16, ry + 72, state.weather.city or '', 9, CFG.COL_ACCENT, 0.9)
-        draw_text(cr, rx + 324, ry + 24, 'HUM ' .. (state.weather.humidity or '--'), 9, CFG.COL_TEXT_DIM, 0.85, 'right')
-        draw_text(cr, rx + 324, ry + 42, 'WIND ' .. (state.weather.wind or '--'), 9, CFG.COL_TEXT_DIM, 0.85, 'right')
-        draw_text(cr, rx + 324, ry + 60, 'FEELS ' .. (state.weather.feels or '--'), 9, CFG.COL_TEXT_DIM, 0.85, 'right')
+        local wind = state.weather.wind or '--'
+        for unit, local_unit in pairs(LANG.units or {}) do
+            wind = wind:gsub(unit:gsub('%p', '%%%0'), local_unit)
+        end
+        draw_text(cr, rx + 324, ry + 24, T('HUM %s'):format(state.weather.humidity or '--'), 9, CFG.COL_TEXT_DIM, 0.85, 'right')
+        draw_text(cr, rx + 324, ry + 42, T('WIND %s'):format(wind), 9, CFG.COL_TEXT_DIM, 0.85, 'right')
+        draw_text(cr, rx + 324, ry + 60, T('FEELS %s'):format(state.weather.feels or '--'), 9, CFG.COL_TEXT_DIM, 0.85, 'right')
     else
-        draw_text(cr, rx + 16, ry + 38, 'WEATHER LINK DOWN', 13, CFG.COL_WARN, 0.85 + state.pulse * 0.15, 'left', CFG.FONT_MAIN, CAIRO_FONT_WEIGHT_BOLD)
+        draw_text(cr, rx + 16, ry + 38, T('WEATHER LINK DOWN'), 13, CFG.COL_WARN, 0.85 + state.pulse * 0.15, 'left', CFG.FONT_MAIN, CAIRO_FONT_WEIGHT_BOLD)
     end
 
     -- ---- Gotham Watch (decorative flavor) + Joker profile (real image, real threat readout) ----
     local dx1 = vx
     local dy1 = vy + 20
     bracket_box(cr, dx1, dy1, vw, 168, CFG.COL_INTERCEPT_DIM, 0.7)
-    draw_text(cr, dx1 + 16, dy1 + 22, 'GOTHAM WATCH', 12, CFG.COL_INTERCEPT, 1, 'left', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
+    draw_text(cr, dx1 + 16, dy1 + 22, T('GOTHAM WATCH'), 12, CFG.COL_INTERCEPT, 1, 'left', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
     local wy = dy1 + 42
     for _, entry in ipairs(GOTHAM_WATCH) do
-        draw_text(cr, dx1 + 16, wy, entry[1], 10, CFG.COL_INTERCEPT, 0.9)
-        draw_text(cr, dx1 + vw - 16, wy, entry[2], 9, CFG.COL_INTERCEPT, 0.7, 'right')
+        draw_text(cr, dx1 + 16, wy, T(entry[1]), 10, CFG.COL_INTERCEPT, 0.9)
+        draw_text(cr, dx1 + vw - 16, wy, T(entry[2]), 9, CFG.COL_INTERCEPT, 0.7, 'right')
         wy = wy + 20
     end
 
@@ -856,7 +1010,7 @@ function conky_hud_post()
         bracket_box(cr, dx2, dy2, 340, vp_h, CFG.COL_INTERCEPT_DIM, 0.7)
 
         local case = CASE_FILES[state.case_idx]
-        draw_text(cr, dx2 + 16, dy2 + 24, 'CASE FILE #' .. case.id, 13, CFG.COL_INTERCEPT, 1, 'left', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
+        draw_text(cr, dx2 + 16, dy2 + 24, T('CASE FILE #%s'):format(case.id), 13, CFG.COL_INTERCEPT, 1, 'left', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
 
         -- flip-in animation: squashed to a line right when a new file
         -- comes up, easing out to full width over CASE_FLIP_SECONDS
@@ -871,24 +1025,24 @@ function conky_hud_post()
         -- it doesn't just hard-cut to the new file's info
         local text_alpha = 0.3 + flip_scale * 0.7
         local ty = dy2 + 34 + img_h + 26
-        draw_text(cr, dx2 + 170, ty, case.name, 15, CFG.COL_INTERCEPT, text_alpha, 'center', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
-        draw_text(cr, dx2 + 170, ty + 20, 'Threat: ' .. case.threat, 11, CFG.COL_WARN, text_alpha, 'center', CFG.FONT_MAIN, CAIRO_FONT_WEIGHT_BOLD)
-        draw_text(cr, dx2 + 170, ty + 38, 'Status: ' .. case.status, 11, CFG.COL_INTERCEPT, text_alpha, 'center')
+        draw_text(cr, dx2 + 170, ty, T(case.name), 15, CFG.COL_INTERCEPT, text_alpha, 'center', CFG.FONT_DISPLAY, CAIRO_FONT_WEIGHT_BOLD)
+        draw_text(cr, dx2 + 170, ty + 20, T('Threat: %s'):format(T(case.threat)), 11, CFG.COL_WARN, text_alpha, 'center', CFG.FONT_MAIN, CAIRO_FONT_WEIGHT_BOLD)
+        draw_text(cr, dx2 + 170, ty + 38, T('Status: %s'):format(T(case.status)), 11, CFG.COL_INTERCEPT, text_alpha, 'center')
         if case.last_known then
-            draw_text(cr, dx2 + 170, ty + 56, 'Last Known: ' .. case.last_known, 10, CFG.COL_INTERCEPT, text_alpha * 0.85, 'center')
+            draw_text(cr, dx2 + 170, ty + 56, T('Last Known: %s'):format(T(case.last_known)), 10, CFG.COL_INTERCEPT, text_alpha * 0.85, 'center')
         end
     end)
     if not case_ok then
-        draw_text(cr, rx + 16, ry + 108 + 12 + 24, 'CASE FILE ERROR: ' .. tostring(case_err):sub(1, 60), 10, CFG.COL_WARN, 0.9)
+        draw_text(cr, rx + 16, ry + 108 + 12 + 24, T('CASE FILE ERROR: %s'):format(tostring(case_err):sub(1, 60)), 10, CFG.COL_WARN, 0.9)
     end
 
     -- ---- bottom: history graphs + skyline silhouette ----
     local hist_y = H - 150
     history_graph(cr, 40, hist_y, 380, 90, state.down_hist, state.up_hist, CFG.COL_PRIMARY, CFG.COL_ACCENT, 2048)
-    draw_text(cr, 40, hist_y - 8, 'NETWORK THROUGHPUT  (cyan=down amber=up)', 9, CFG.COL_TEXT_DIM, 0.8)
+    draw_text(cr, 40, hist_y - 8, T('NETWORK THROUGHPUT  (cyan=down amber=up)'), 9, CFG.COL_TEXT_DIM, 0.8)
 
     history_graph(cr, W - 420, hist_y, 380, 90, state.cputemp_hist, state.gputemp_hist, CFG.COL_PRIMARY, CFG.COL_ACCENT, 100)
-    draw_text(cr, W - 420, hist_y - 8, 'THERMAL TREND  (cyan=CPU amber=GPU)', 9, CFG.COL_TEXT_DIM, 0.8)
+    draw_text(cr, W - 420, hist_y - 8, T('THERMAL TREND  (cyan=CPU amber=GPU)'), 9, CFG.COL_TEXT_DIM, 0.8)
 
     -- simple Gotham skyline silhouette, bottom center, purely decorative
     local sky_y = H - 20

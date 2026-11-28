@@ -26,6 +26,13 @@ TIMEOUT=6
 
 FORMAT='%l|%C|%t|%f|%h|%w|%p'
 
+# wttr.in can describe the weather in the desktop language. Only ask
+# for the languages batcomputer.lua is translated to.
+WTTR_LANG=""
+case "${LC_ALL:-${LC_MESSAGES:-$LANG}}" in
+    ru*) WTTR_LANG="ru" ;;
+esac
+
 mkdir -p "$CACHE_DIR"
 
 # Same mutex as sensors.sh — see that file's comment for why this is a
@@ -35,7 +42,7 @@ flock -w 5 200 || exit 0
 
 fetch() {
     local location="$1"
-    curl -fsS --max-time "$TIMEOUT" -A "curl" "wttr.in/${location}?format=${FORMAT}" 2>/dev/null
+    curl -fsS --max-time "$TIMEOUT" -A "curl" "wttr.in/${location}?format=${FORMAT}${WTTR_LANG:+&lang=${WTTR_LANG}}" 2>/dev/null
 }
 
 looks_bad() {
