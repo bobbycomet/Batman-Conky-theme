@@ -25,6 +25,9 @@
 --]]
 
 require 'cairo'
+-- Newer Conky builds ship the X11 surface functions in a separate module;
+-- older builds have them in 'cairo' already, so the require may fail there.
+pcall(require, 'cairo_xlib')
 
 math.randomseed(os.time())
 
