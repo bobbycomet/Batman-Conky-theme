@@ -25,6 +25,7 @@ All the real telemetry (CPU, GPU, RAM, disk, weather, network, etc.) comes from 
 - `curl`, `lm-sensors`
 - GPU tools (`nvidia-smi` or AMD sysfs)
 - Fonts: **Share Tech Mono** and **Orbitron**
+  (Russian: **PT Mono** and **Tektur**, since those two have no Cyrillic; all four are on Google Fonts)
 - Optional: `smartctl` for disk temperature
 - Tested on Kwin
 
@@ -78,3 +79,6 @@ Open `batcomputer.lua` and look at the `CFG` table at the top:
 | `COL_PRIMARY` / `COL_ACCENT` / `COL_WARN` | Colors for real data |
 | `COL_INTERCEPT` | Color for the decorative panels |
 | `MOON_SOUTHERN_HEMISPHERE` | Flip if the moon looks backwards |
+| `LANGUAGE` | `'auto'` follows the system locale; `'en'` forces English |
+
+The interface follows the system language (English and Russian for now). All strings are in the `STRINGS` table in `batcomputer.lua`; adding a language is one more table there.
